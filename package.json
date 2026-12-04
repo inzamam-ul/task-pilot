@@ -1,0 +1,47 @@
+{
+  "name": "taskpilot",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AI task assistant with tool calling — an agent that manages your tasks, checks the weather and plans your day. NestJS 12 + Prisma 7 + PostgreSQL. Works with Ollama (free), Gemini (free tier) or OpenAI.",
+  "scripts": {
+    "build": "nest build",
+    "start": "nest start",
+    "start:dev": "nest start --watch",
+    "db:up": "docker compose up -d",
+    "db:migrate": "prisma migrate deploy",
+    "db:generate": "prisma generate",
+    "postinstall": "prisma generate"
+  },
+  "dependencies": {
+    "@langchain/core": "^1.5.2",
+    "@langchain/langgraph": "^1.7.7",
+    "@langchain/openai": "^1.8.6",
+    "@nestjs/common": "^12.6.3",
+    "@nestjs/core": "^12.6.3",
+    "@nestjs/platform-express": "^12.6.3",
+    "@nestjs/schedule": "^12.0.4",
+    "@nestjs/serve-static": "^12.1.1",
+    "@prisma/adapter-pg": "^7.10.1",
+    "@prisma/client": "^7.10.1",
+    "dotenv": "^18.0.10",
+    "googleapis": "^191.0.0",
+    "ical.js": "^2.2.1",
+    "openai": "^6.49.0",
+    "pg": "^8.23.1",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@nestjs/cli": "^12.0.15",
+    "@nestjs/schematics": "^12.0.0",
+    "@types/express": "^5.0.6",
+    "@types/node": "^24.0.0",
+    "@types/pg": "^8.23.1",
+    "prisma": "^7.10.1",
+    "typescript": "^6.0.3"
+  },
+  "overrides": {
+    "effect": "3.22.1"
+  }
+}

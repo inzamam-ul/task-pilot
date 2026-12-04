@@ -1,0 +1,26 @@
+services:
+  db:
+    image: postgres:16
+    container_name: taskpilot-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: taskpilot
+      POSTGRES_PASSWORD: taskpilot
+      POSTGRES_DB: taskpilot
+    ports:
+      - "5433:5432"   # 5433 so it never clashes with DocMind's Postgres on 5432
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  ollama:
+    image: ollama/ollama
+    container_name: taskpilot-ollama
+    restart: unless-stopped
+    ports:
+      - "11435:11434" # 11435 so it never clashes with DocMind's Ollama on 11434
+    volumes:
+      - ollama:/root/.ollama
+
+volumes:
+  pgdata:
+  ollama:
