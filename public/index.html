@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b100f" />
+    <meta
+      name="description"
+      content="TaskPilot is your AI assistant for planning your day and getting tasks done."
+    />
+    <title>TaskPilot — Your day, in motion</title>
+    <link rel="stylesheet" href="/app.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <svg class="icon-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="icon-sparkles" viewBox="0 0 24 24">
+        <path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z" />
+        <path d="m19 16 .8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16ZM5 2l.7 2.3L8 5l-2.3.7L5 8l-.7-2.3L2 5l2.3-.7L5 2Z" />
+      </symbol>
+      <symbol id="icon-plus" viewBox="0 0 24 24">
+        <path d="M12 5v14M5 12h14" />
+      </symbol>
+      <symbol id="icon-message" viewBox="0 0 24 24">
+        <path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H5l1.5-3A7.5 7.5 0 1 1 20 11.5Z" />
+        <path d="M8.5 11.5h.01M12.5 11.5h.01M16.5 11.5h.01" />
+      </symbol>
+      <symbol id="icon-calendar" viewBox="0 0 24 24">
+        <rect x="3.5" y="5" width="17" height="16" rx="2.5" />
+        <path d="M7.5 3v4M16.5 3v4M3.5 9.5h17" />
+      </symbol>
+      <symbol id="icon-arrow-up" viewBox="0 0 24 24">
+        <path d="M12 19V5M6 11l6-6 6 6" />
+      </symbol>
+      <symbol id="icon-menu" viewBox="0 0 24 24">
+        <path d="M4 7h16M4 12h16M4 17h16" />
+      </symbol>
+      <symbol id="icon-chevron" viewBox="0 0 24 24">
+        <path d="m9 18 6-6-6-6" />
+      </symbol>
+      <symbol id="icon-refresh" viewBox="0 0 24 24">
+        <path d="M20 7v5h-5M4 17v-5h5" />
+        <path d="M6.1 9a6.5 6.5 0 0 1 10.8-2L20 12M4 12l3.1 5a6.5 6.5 0 0 0 10.8-2" />
+      </symbol>
+      <symbol id="icon-check" viewBox="0 0 24 24">
+        <path d="m5 12 4 4L19 6" />
+      </symbol>
+      <symbol id="icon-sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4" />
+        <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
+      </symbol>
+      <symbol id="icon-close" viewBox="0 0 24 24">
+        <path d="m6 6 12 12M18 6 6 18" />
+      </symbol>
+    </svg>
+
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+        <div class="sidebar-top">
+          <div class="brand-row">
+            <a class="brand" href="/" aria-label="TaskPilot home">
+              <span class="brand-mark">
+                <svg class="icon"><use href="#icon-sparkles" /></svg>
+              </span>
+              <span>taskpilot</span>
+            </a>
+            <button class="icon-button mobile-close" id="sidebar-close" type="button" aria-label="Close navigation">
+              <svg class="icon"><use href="#icon-close" /></svg>
+            </button>
+          </div>
+
+          <button class="new-chat-button" id="new-chat" type="button" disabled>
+            <svg class="icon"><use href="#icon-plus" /></svg>
+            <span>New chat</span>
+            <span class="shortcut" aria-hidden="true">⌘ K</span>
+          </button>
+
+          <nav class="primary-nav" aria-label="Workspace">
+            <p class="nav-caption">Workspace</p>
+            <a class="nav-link selected" href="/" aria-current="page">
+              <svg class="icon"><use href="#icon-message" /></svg>
+              <span>Assistant</span>
+              <span class="nav-indicator" aria-hidden="true"></span>
+            </a>
+            <a class="nav-link" id="calendar-connect-link" href="#calendar">
+              <svg class="icon"><use href="#icon-calendar" /></svg>
+              <span id="calendar-nav-label">My calendar</span>
+              <svg class="icon nav-chevron"><use href="#icon-chevron" /></svg>
+            </a>
+          </nav>
+        </div>
+
+        <section class="recent-section" id="recent-section" aria-labelledby="recent-heading" hidden>
+          <div class="section-heading">
+            <h2 id="recent-heading">Recent chats</h2>
+            <span class="recent-count" id="recent-count"></span>
+          </div>
+          <div class="conversation-list" id="convos" role="list" aria-live="polite">
+            <p class="conversation-placeholder">Loading conversations…</p>
+          </div>
+        </section>
+
+        <div class="sidebar-bottom">
+          <div class="provider-card">
+            <span class="provider-icon">
+              <svg class="icon"><use href="#icon-sparkles" /></svg>
+            </span>
+            <span class="provider-copy">
+              <strong>Your AI workspace</strong>
+              <span>Ready when you are</span>
+            </span>
+            <span class="online-indicator" aria-label="App ready"></span>
+          </div>
+          <div class="profile-row">
+            <span class="profile-avatar" id="profile-avatar" aria-hidden="true">TP</span>
+            <span class="profile-copy">
+              <strong id="profile-name">Not signed in</strong>
+              <span id="profile-detail">Sign in to your workspace</span>
+            </span>
+            <a class="profile-action" id="profile-signin" href="/api/auth/google/login">Sign in</a>
+            <button class="profile-action" id="profile-signout" type="button" hidden>Sign out</button>
+          </div>
+        </div>
+      </aside>
+
+      <button class="mobile-scrim" id="mobile-scrim" type="button" aria-label="Close navigation"></button>
+
+      <div class="main-panel">
+        <header class="topbar">
+          <div class="topbar-left">
+            <button
+              class="icon-button menu-button"
+              id="menu-toggle"
+              type="button"
+              aria-label="Open navigation"
+              aria-expanded="false"
+              aria-controls="sidebar"
+            >
+              <svg class="icon"><use href="#icon-menu" /></svg>
+            </button>
+            <div class="breadcrumbs">
+              <span>Workspace</span>
+              <span class="breadcrumb-divider">/</span>
+              <strong>Assistant</strong>
+            </div>
+          </div>
+          <div class="topbar-right">
+            <span class="today-label" id="today-label"></span>
+            <span class="calendar-status" id="calendar-status" role="status" aria-live="polite">
+              Private calendar
+            </span>
+            <a class="calendar-button" id="calendar-button" href="#calendar">
+              <svg class="icon"><use href="#icon-calendar" /></svg>
+              <span id="calendar-button-label">My calendar</span>
+            </a>
+          </div>
+        </header>
+
+        <main class="page-content">
+          <section class="login-screen" id="login-screen" aria-labelledby="login-title" hidden>
+            <span class="login-mark">
+              <svg class="icon"><use href="#icon-sparkles" /></svg>
+            </span>
+            <p class="eyebrow"><span class="eyebrow-mark"></span> YOUR PERSONAL AI ASSISTANT</p>
+            <h1 id="login-title">Your workspace, <span>your own.</span></h1>
+            <p>Sign in with Google to keep your conversations, tasks, and calendar private to your account.</p>
+            <a class="signin-button" id="signin-button" href="/api/auth/google/login">Continue with Google</a>
+            <section class="demo-login-card" id="demo-login-card" aria-label="Development test account" hidden>
+              <div>
+                <strong>Development test account</strong>
+                <p>Shared demo workspace: activity is visible to anyone using this account. Do not store private data.</p>
+              </div>
+              <dl class="demo-credentials">
+                <div><dt>Email</dt><dd><code id="demo-email"></code></dd></div>
+                <div><dt>Password</dt><dd><code id="demo-password"></code></dd></div>
+              </dl>
+              <button class="quiet-button demo-login-button" id="demo-login-button" type="button">Sign in with test account</button>
+            </section>
+          </section>
+
+          <div id="workspace-content" hidden>
+          <section class="calendar-page" id="calendar-page" hidden aria-labelledby="calendar-title">
+            <header class="calendar-page-header">
+              <div>
+                <p class="eyebrow"><span class="eyebrow-mark"></span> YOUR PRIVATE CALENDAR</p>
+                <h1 id="calendar-title">My <span>calendar.</span></h1>
+                <p class="intro-description">Create events here or import them from an .ics file.</p>
+              </div>
+              <div class="calendar-actions">
+                <button class="signin-button" id="add-event-button" type="button">Add event</button>
+                <button class="quiet-button import-button" id="import-ics-button" type="button">Import .ics</button>
+                <input id="ics-file" type="file" accept=".ics,text/calendar" hidden />
+              </div>
+            </header>
+
+            <div class="calendar-layout">
+              <section class="calendar-month-card" aria-label="Calendar dates">
+                <div class="calendar-month-toolbar">
+                  <h2 id="calendar-month-label"></h2>
+                  <div class="calendar-month-controls">
+                    <button class="icon-button" id="calendar-prev" type="button" aria-label="Previous month">‹</button>
+                    <button class="icon-button" id="calendar-next" type="button" aria-label="Next month">›</button>
+                    <div class="calendar-view-switch" role="group" aria-label="Calendar view">
+                      <button class="calendar-view-button" data-calendar-view="day" type="button">Today</button>
+                      <button class="calendar-view-button" data-calendar-view="week" type="button">Week</button>
+                      <button class="calendar-view-button is-active" data-calendar-view="month" type="button">Month</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="calendar-grid calendar-weekdays" aria-hidden="true">
+                  <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+                </div>
+                <div class="calendar-grid" id="calendar-days" role="grid" aria-label="Month"></div>
+                <div class="calendar-time-grid" id="calendar-time-grid" hidden></div>
+              </section>
+
+              <section class="calendar-agenda-card" aria-labelledby="agenda-title">
+                <h2 id="agenda-title">Events</h2>
+                <p class="calendar-selected-date" id="calendar-selected-date"></p>
+                <div class="calendar-event-list" id="calendar-event-list" aria-live="polite"></div>
+              </section>
+            </div>
+
+            <dialog class="event-dialog" id="event-dialog" aria-labelledby="event-form-title">
+              <form class="event-form" id="event-form">
+                <div class="event-form-heading">
+                  <h2 id="event-form-title">Add an event</h2>
+                  <button class="icon-button" id="event-form-close" type="button" aria-label="Close event form">×</button>
+                </div>
+                <label>Title<input id="event-title" name="title" maxlength="200" required /></label>
+                <div class="event-form-row">
+                  <label>Starts<input id="event-start" name="startAt" type="datetime-local" required /></label>
+                  <label>Ends<input id="event-end" name="endAt" type="datetime-local" required /></label>
+                </div>
+                <label class="all-day-label"><input id="event-all-day" type="checkbox" /> All day</label>
+                <label>Location<input id="event-location" name="location" maxlength="500" /></label>
+                <label>Description<textarea id="event-description" name="description" rows="3" maxlength="5000"></textarea></label>
+                <div class="event-form-actions">
+                  <button class="signin-button" id="event-save" type="submit">Save event</button>
+                  <button class="quiet-button" id="event-save-another" type="button">Save &amp; add another</button>
+                  <button class="quiet-button" id="event-cancel" type="button">Cancel</button>
+                </div>
+              </form>
+            </dialog>
+          </section>
+
+          <div id="assistant-view">
+          <section class="page-intro" aria-labelledby="page-title">
+            <div class="intro-copy">
+              <p class="eyebrow"><span class="eyebrow-mark"></span> YOUR PERSONAL AI ASSISTANT</p>
+              <h1 id="page-title">Make today <span>count.</span></h1>
+              <p class="intro-description">
+                A little help with the list, the plan, and everything in between.
+              </p>
+            </div>
+            <div class="date-card" aria-label="Today's date">
+              <span class="date-card-icon">
+                <svg class="icon"><use href="#icon-sun" /></svg>
+              </span>
+              <span>
+                <span class="date-card-label">Your day</span>
+                <strong id="long-date"></strong>
+              </span>
+            </div>
+          </section>
+
+          <section
+            class="plan-card is-loading"
+            id="plan-card"
+            aria-label="Daily briefing"
+            aria-live="polite"
+            aria-busy="true"
+          >
+            <div class="plan-loading">
+              <span class="plan-icon">
+                <svg class="icon"><use href="#icon-sparkles" /></svg>
+              </span>
+              <span class="plan-copy">
+                <strong>Getting your day ready</strong>
+                <span>Putting together your daily briefing…</span>
+              </span>
+              <span class="spinner" aria-hidden="true"></span>
+            </div>
+          </section>
+
+          <section class="chat-card" aria-label="Chat with your assistant">
+            <header class="chat-header">
+              <div class="assistant-identity">
+                <span class="assistant-avatar">
+                  <svg class="icon"><use href="#icon-sparkles" /></svg>
+                </span>
+                <span class="assistant-copy">
+                  <strong>TaskPilot assistant</strong>
+                  <span class="assistant-state" id="assistant-state" aria-live="polite">
+                    <span class="online-indicator" aria-hidden="true"></span>
+                    Ready for a request
+                  </span>
+                </span>
+              </div>
+              <button class="quiet-button" id="clear-chat" type="button" title="Start a new chat">
+                <svg class="icon"><use href="#icon-plus" /></svg>
+                <span>New chat</span>
+              </button>
+            </header>
+
+            <div
+              class="messages"
+              id="messages"
+              role="log"
+              aria-live="polite"
+              aria-relevant="additions text"
+              aria-label="Conversation"
+            ></div>
+
+            <form class="composer" id="composer">
+              <label class="sr-only" for="question">Message TaskPilot</label>
+              <div class="composer-box">
+                <textarea
+                  id="question"
+                  rows="1"
+                  placeholder="Ask TaskPilot to help with something…"
+                  autocomplete="off"
+                  aria-describedby="composer-hint"
+                ></textarea>
+                <button class="send-button" id="ask" type="submit" aria-label="Send message" disabled>
+                  <svg class="icon"><use href="#icon-arrow-up" /></svg>
+                </button>
+              </div>
+              <div class="composer-footer">
+                <span id="composer-hint">Enter to send <span aria-hidden="true">·</span> Shift + Enter for a new line</span>
+                <span>AI can make mistakes. Review important details.</span>
+              </div>
+            </form>
+          </section>
+          </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+  </body>
+</html>
